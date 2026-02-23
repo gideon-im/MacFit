@@ -30,7 +30,7 @@ class RoleController extends Controller
     }
     
         // Fetch all Roles
-        public function fetchRoles()
+        public function readAllRoles()
         {
             try {
                 $roles = Role::all();

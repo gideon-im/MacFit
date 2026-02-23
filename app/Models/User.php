@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
@@ -21,6 +22,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+
+        'is_active',
+        'user_image',
+        'role_id'
     ];
 
     /**
@@ -38,11 +43,21 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
-    protected function casts(): array
-    {
-        return [
+   protected $casts =[
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-        ];
+            'is_active'=>'boolean'
+   ];
+
+    public function role(){
+            return $this->belongsTo(Role::class);
+        }
+    public function abilities(){
+        return[
+            'admin'=>$this->role == 1,
+            'trainer'=>$this->role == 2,
+            'user'=>$this->role == 3,
+            'staff'=>$this->role == 4,
+        ]
     }
 }
