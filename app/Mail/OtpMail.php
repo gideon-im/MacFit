@@ -15,16 +15,15 @@ class OtpMail extends Mailable
 
     public $otp;
 
-    /**
-     * Create a new message instance.
-     */
     public function __construct($otp)
     {
-        $this->otp =$otp;
+        $this->otp = $otp;
     }
 
     public function build(){
         return $this->subject('Your Login OTP Code')
                     ->view('emails.otp');
     }
+    
+    
 }

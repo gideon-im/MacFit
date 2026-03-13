@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\OtpMail;
 use App\Models\User;
 use App\Models\UserOtp;
 use App\Notifications\VerifyEmailNotification;
-use App\Mail\OtpMail;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
@@ -49,11 +48,19 @@ class AuthController extends Controller
             ]
         );
 
-        $user->notify(new VerifyEmailNotification($signedUrl));
+        //$user->notify(new VerifyEmailNotification($signedUrl));
 
+       // return response()->json([
+            //'message'=>'Verification Email resent successfully.'
+       // ], 200);
+
+        $token = $user->createToken('auth-token')->plainTextToken;
         return response()->json([
-            'message'=>'Verification Email resent successfully.'
-        ], 200);
+            'message' => 'Registration successful',
+            'user' => $user,
+            'token'=> $token,
+        ], 201);
+
 
         }
         catch(\Exception $exception){
@@ -84,39 +91,37 @@ class AuthController extends Controller
             ], 403);
         }
 
-        $otp = rand(100000, 999999);
-        $expiresAt = now()->addMinutes(5);
+        //$otp = rand(100000, 999999);
+        //$expiresAt = now()->addMinutes(5);
 
-        UserOtp::updateOrCreate([
-            'user_id'=>$user->id,
-            'otp'=>$otp,
-            'expires_at'=>$expiresAt
-        ]);
+        //UserOtp::updateOrCreate([
+          //  'user_id'=>$user->id,
+            //'otp'=>$otp,
+            //'expires_at'=>$expiresAt
+        //]);
 
-        Mail::to ($user->email)->send(new OtpMail($otp));
+        //Mail::to($user->email)->send(new OtpMail($otp));
+        
+        //return response()->json([
+        //    'message'=>'OTP Sent to your email. Please verify to complete login',
+        //], 201);
 
         $token = $user->createToken('auth-token')->plainTextToken;
-
         return response()->json([
-            'message'=>'OTP sent to your email',
-            'token'=>$token,
-            'user'=>$user
+            'message' => 'Registration successful',
+            'user' => $user,
+            'token'=> $token,
         ], 201);
-        return response()->json([
-            'message'=>'Login Successful',
-            'token'=>$token,
-            'user'=>$user
-        ], 201);
-
 
     }
 
     public function logout(Request $request){
         $request->user()->currentAccessToken()->delete();
         return response()->json("Logout Successful");
+
     }
 
     public function userInfo(){
-        return response()->json(Auth::user());
+        return response()->json(auth()->user());
     }
 }

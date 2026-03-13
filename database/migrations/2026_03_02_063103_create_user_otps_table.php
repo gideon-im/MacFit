@@ -12,11 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('user_otps', function (Blueprint $table) {
+            $table->id();
             $table->string('otp');
             $table->timestamp('expires_at');
             $table->unsignedBigInteger('user_id');
-            
-            $table->foreign('user_id')->references('id')->on('user')->onDelete('cascade');
+
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->timestamps();
         });
     }

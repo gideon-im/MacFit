@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Equipment extends Model
 {
-     protected $fillable =[
+    protected $fillable = [
         'name',
-        'model_no',
         'usage',
-        'status',
+        'model_no',
         'value',
+        'status',
     ];
 }

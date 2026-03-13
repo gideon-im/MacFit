@@ -8,6 +8,10 @@ class Role extends Model
 {
     protected $fillable = [
         'name',
-        'desription'
+        'description'
     ];
+
+    public function user(){
+        $this->hasMany(User::class);
+    }
 }

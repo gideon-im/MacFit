@@ -8,8 +8,8 @@ class Gym extends Model
 {
     protected $fillable = [
         'name',
+        'description',
         'longitude',
-        'latitude',
-        'description'
+        'latitude'
     ];
 }
