@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
-class BundleSeeder extends Seeder
+class BundlesSeeder extends Seeder
 {
     /**
      * Run the database seeds.

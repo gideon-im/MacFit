@@ -18,9 +18,13 @@ class AuthController extends Controller
         $validated=$request->validate([
             'name'=>'required|string',
             'email'=>'required|email|unique:users,email',
-            'password'=>'required|string|min:3|max:15|confirmed',
+            'password'=>'required|string|min:3|max:15',
             'user_image'=>'nullable|string|max:255|mimes:jpeg,jpg,png',
             'role_id'=>'required|integer|exists:roles,id',
+            'phoneNumber'=>'nullable|string',
+            'gender'=>'nullable|string',
+            'dob'=>'nullable|string',
+            'gymLocation'=>'nullable|string',
         ]);
 
         $user = new User();
@@ -28,6 +32,11 @@ class AuthController extends Controller
         $user->email = $validated['email'];
         $user->password = Hash::make($validated['password']);
         $user->role_id = $validated['role_id'];
+        $user->phoneNumber = $validated['phoneNumber'];
+        $user->gender = $validated['gender'];
+        $user->dob = $validated['dob'];
+        $user->gymLocation = $validated['gymLocation'];
+        $user->is_active = 1;
 
         if($request->hasFile('user_image')){
             $filename = $request->file('user_image')->store('users', 'public');
@@ -122,6 +131,6 @@ class AuthController extends Controller
     }
 
     public function userInfo(){
-        return response()->json(auth()->user());
+        // return response()->json(auth()->user());
     }
 }

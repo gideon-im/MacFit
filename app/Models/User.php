@@ -22,10 +22,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-
         'user_image',
         'is_active',
         'role_id',
+        'phoneNumber',
+        'gymLocation',
+        'gender',
+        'dob',
     ];
 
     /**
